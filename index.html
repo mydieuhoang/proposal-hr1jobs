@@ -1021,21 +1021,24 @@ function shareUrl() {
 }
 render();
 
-// Bảng tùy chỉnh
+// Bảng tùy chỉnh: chỉ có ở link gốc. Link gửi khách (có tham số) chỉ còn nút Tải PDF.
 const panel = document.getElementById("editPanel");
+if (Object.values(KEYS).some(p => q.has(p))) { document.getElementById("editBtn").remove(); panel.remove(); }
+else {
 const F = { client: "f-client", contactName: "f-to", date: "f-date", validUntil: "f-valid", recommendedPackage: "f-pkg" };
 const fill = () => { for (const [k, id] of Object.entries(F)) document.getElementById(id).value = P[k] || (k === "recommendedPackage" ? "standard" : ""); };
 document.getElementById("editBtn").onclick = () => { fill(); panel.classList.toggle("open"); };
 for (const [k, id] of Object.entries(F)) document.getElementById(id).addEventListener("input", e => {
-  P[k] = e.target.value.trim(); render(); history.replaceState(null, "", shareUrl());
+  P[k] = e.target.value.trim(); render();
 });
-document.getElementById("f-reset").onclick = () => { Object.assign(P, DEFAULTS); fill(); render(); history.replaceState(null, "", shareUrl()); };
+document.getElementById("f-reset").onclick = () => { Object.assign(P, DEFAULTS); fill(); render(); };
 document.getElementById("f-copy").onclick = async () => {
   const msg = document.getElementById("f-msg");
   try { await navigator.clipboard.writeText(shareUrl()); msg.textContent = "Đã sao chép link gửi khách."; }
   catch { msg.textContent = shareUrl(); }
 };
 document.addEventListener("keydown", e => { if (e.key === "Escape") panel.classList.remove("open"); });
+}
 
 // fallback ảnh hỏng
 document.querySelectorAll(".duo img, .logos img").forEach(img => img.addEventListener("error", () => { img.style.visibility = "hidden"; }));
