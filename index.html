@@ -339,7 +339,8 @@ td small{color:var(--mute)}
 .hero-l h1 .shine{background:linear-gradient(100deg,#fff 0%,#fff 42%,#FFC4B8 50%,#fff 58%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
 .hero-l .rule{background:linear-gradient(90deg,#fff,#FFB38F)}
 .hero-r .duo img{animation:kenburns 20s ease-in-out infinite alternate}
-.hero-r .sq1{background:var(--red)}
+.hero-r .sq1{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.hero-r .sq2{box-shadow:0 0 0 1px var(--deep)}
 
 /* Số liệu: thanh mọc lên */
 .bars i{transform-origin:bottom;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -416,7 +417,7 @@ td small{color:var(--mute)}
 @media screen and (max-width:1024px){
   .nav ul{display:none}
   .hero{grid-template-columns:1fr}
-  .hero-r{min-height:380px}
+  .hero-r{min-height:380px;margin-top:-1px}
   .toc{grid-template-columns:40px 1fr}
   .toc-aside{display:none}
   .about-grid,.sol,.tech-grid,.edu{grid-template-columns:1fr;gap:40px}
