@@ -207,6 +207,10 @@ section{position:relative}
 .tree{margin-top:56px;display:flex;flex-direction:column;align-items:center}
 .tree .root{background:#fff;border:1px solid var(--line);padding:22px 36px;border-radius:6px;box-shadow:0 10px 30px rgba(186,19,13,.06)}
 .tree .root img{height:26px}
+.tree a.root,a.br{display:block;color:inherit;text-decoration:none}
+.tree a.root{transition:transform .3s ease,box-shadow .3s ease}
+.tree a.root:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(186,19,13,.12)}
+a.br:hover h4{color:var(--red)}
 .tree .stem{width:2px;height:40px;background:var(--red)}
 .branches{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;position:relative;padding-top:40px}
 .br{background:#fff;border:1px solid var(--line);border-radius:6px;padding:30px 28px;position:relative}
@@ -788,12 +792,12 @@ td small{color:var(--mute)}
       <p class="lead">HR1Jobs được hậu thuẫn bởi HR1Vietnam Holdings, đơn vị cung cấp chuyên môn tuyển dụng, nhân sự và năng lực thiết kế chương trình đào tạo.</p>
     </div>
     <div class="tree fade">
-      <div class="root"><img src="assets/img/hr1vietnam.png" alt="HR1Vietnam Holdings"></div>
+      <a class="root" href="https://hr1vietnam.com/" target="_blank" rel="noopener" aria-label="Website HR1Vietnam Holdings"><img src="assets/img/hr1vietnam.png" alt="HR1Vietnam Holdings"></a>
       <div class="stem"></div>
       <div class="branches">
-        <div class="br me"><span class="you">GIẢI PHÁP ĐỀ XUẤT</span><img class="logo" src="assets/img/hr1jobs.png" alt="HR1Jobs"><h4>Tuyển dụng đa ngành</h4><p>Đăng tin, tìm hồ sơ, quảng bá thương hiệu tuyển dụng ứng dụng AI.</p></div>
-        <div class="br"><img class="logo" src="assets/img/hr1tech.png" alt="HR1Tech"><h4>Tuyển dụng công nghệ</h4><p>Nền tảng chuyên biệt cho nhân sự IT và công nghệ.</p></div>
-        <div class="br"><img class="logo" src="assets/img/hr1vietnam.png" alt="HR1Vietnam Education" style="height:18px;margin-top:3px;margin-bottom:21px"><h4>HR1Vietnam Education</h4><p>Ươm mầm, đào tạo nguồn nhân lực trẻ cùng các trường đại học.</p></div>
+        <a class="br me" href="https://hr1jobs.com/" target="_blank" rel="noopener"><span class="you">GIẢI PHÁP ĐỀ XUẤT</span><img class="logo" src="assets/img/hr1jobs.png" alt="HR1Jobs"><h4>Tuyển dụng đa ngành</h4><p>Đăng tin, tìm hồ sơ, quảng bá thương hiệu tuyển dụng ứng dụng AI.</p></a>
+        <a class="br" href="https://hr1tech.com/" target="_blank" rel="noopener"><img class="logo" src="assets/img/hr1tech.png" alt="HR1Tech"><h4>Tuyển dụng công nghệ</h4><p>Nền tảng chuyên biệt cho nhân sự IT và công nghệ.</p></a>
+        <a class="br" href="https://education.hr1vietnam.com/" target="_blank" rel="noopener"><img class="logo" src="assets/img/hr1vietnam.png" alt="HR1Vietnam Education" style="height:18px;margin-top:3px;margin-bottom:21px"><h4>HR1Vietnam Education</h4><p>Ươm mầm, đào tạo nguồn nhân lực trẻ cùng các trường đại học.</p></a>
       </div>
     </div>
 
