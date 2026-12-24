@@ -223,16 +223,18 @@ a.br:hover h4{color:var(--red)}
 .br h4{font-size:17px;font-weight:700;margin-bottom:6px}
 .br p{font-size:14.5px;color:var(--mute)}
 .br .you{position:absolute;top:-12px;right:18px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;letter-spacing:.08em}
-.edu{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:80px;background:#fff;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
-.edu-imgs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;min-height:480px}
+.edu{margin-top:80px;background:#fff;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+/* Ảnh gốc 3:2 — cột 2:1 giữ đúng tỉ lệ nên không xén */
+.edu-imgs{display:grid;grid-template-columns:calc((200% - 2px)/3) 1fr;gap:4px}
+.edu-imgs .duo{aspect-ratio:3/2}
 .edu-imgs .duo:first-child{grid-row:1/3}
-.edu-txt{padding:56px 52px}
+.edu-txt{padding:48px 52px 52px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:start}
 .edu-txt h3{font-size:28px;font-weight:800;margin:14px 0 6px}
 .edu-txt .sub{color:var(--red);font-weight:600;margin-bottom:18px}
-.edu-txt>p{color:var(--mute);margin-bottom:22px}
+.edu-txt p:not(.sub){color:var(--mute);margin-bottom:22px}
 .edu-txt blockquote{margin-top:26px;padding:20px 22px;background:var(--blush);font-weight:600;font-size:16px;border-left:4px solid var(--red)}
-.edu-txt .more{display:inline-block;margin-top:22px;font-weight:700;color:var(--red);border-bottom:2px solid var(--rose)}
-.uni{display:flex;align-items:center;gap:22px;margin-top:22px}
+.edu-txt .more{display:inline-block;margin-top:0;font-weight:700;color:var(--red);border-bottom:2px solid var(--rose)}
+.uni{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:22px}
 .uni img{height:40px;width:auto}
 .uni span{font-size:13px;font-weight:700;color:var(--mute)}
 
@@ -367,8 +369,18 @@ td small{color:var(--mute)}
 .chips span{transition:all .25s}
 .chips span:hover{background:var(--grad);color:#fff;border-color:transparent}
 .sol-img{overflow:hidden}
-.sol-img img{transition:transform .8s ease}
-.sol:hover .sol-img img{transform:scale(1.05)}
+/* Minh hoạ 3 giải pháp (SVG) */
+.art{border-radius:6px;background:radial-gradient(rgba(186,19,13,.13) 1.4px,transparent 1.6px) 0 0/20px 20px,var(--blush)}
+.art-red{background:radial-gradient(rgba(255,255,255,.13) 1.4px,transparent 1.6px) 0 0/20px 20px,linear-gradient(135deg,var(--red),#8F0C08)}
+.sv{display:block;width:100%;height:100%}
+.sv text{font-family:var(--font);fill:var(--ink)}
+.sv text[fill="#fff"]{fill:#fff}.sv text[fill="#BA130D"]{fill:var(--red)}.sv text[fill="#A7100B"]{fill:var(--deep)}.sv text.m{fill:var(--mute)}
+.sv .sh{filter:drop-shadow(0 8px 16px rgba(80,10,6,.13))}
+.sv .fl{animation:bob 4s ease-in-out infinite alternate}
+.sv .d1{animation-delay:-1.4s}.sv .d2{animation-delay:-2.7s}
+.sv .ring{transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}
+@keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+@keyframes ring{from{transform:scale(1);opacity:.6}to{transform:scale(1.45);opacity:0}}
 .sol-img .tag{background:var(--grad)}
 
 /* Công nghệ: quầng sáng */
@@ -424,7 +436,7 @@ td small{color:var(--mute)}
   .hero-r{min-height:380px;margin-top:-1px}
   .toc{grid-template-columns:40px 1fr}
   .toc-aside{display:none}
-  .about-grid,.sol,.tech-grid,.edu{grid-template-columns:1fr;gap:40px}
+  .about-grid,.sol,.tech-grid{grid-template-columns:1fr;gap:40px}
   .sol:nth-of-type(even) .sol-img{order:0}
   .ch-grid{grid-template-columns:1fr 1fr}
   .stats{grid-template-columns:1fr 1fr}
@@ -458,8 +470,10 @@ td small{color:var(--mute)}
   .branches{grid-template-columns:1fr;padding-top:0;gap:16px}
   .br::before,.br::after{display:none}
   .tree .stem{height:24px}
-  .edu-imgs{min-height:320px}
-  .edu-txt{padding:36px 24px}
+  .edu-imgs{grid-template-columns:1fr 1fr}
+  .edu-imgs .duo:first-child{grid-row:auto;grid-column:1/3}
+  .edu-txt{padding:32px 24px;grid-template-columns:1fr;gap:26px}
+  .sol-img .tag{font-size:28px;padding:8px 16px}
   .logos{grid-template-columns:1fr 1fr}
   .logos div{height:110px;padding:18px}
   .mock-body{grid-template-columns:1fr}
@@ -503,10 +517,9 @@ td small{color:var(--mute)}
   .pad{padding:80px 0 60px;display:flex;flex-direction:column;justify-content:center}
   .pad>.wrap{width:100%}
   .tree{margin-top:32px}
-  .edu{margin-top:44px;grid-template-columns:1fr 1.35fr}
-  .edu-imgs{min-height:0}
-  .edu-txt{padding:36px 40px}
-  .edu-txt>p{margin-bottom:14px}
+  #ecosystem{padding:48px 0 36px}
+  .edu{margin-top:28px}
+  .edu-txt{padding:26px 40px}
   .edu-txt blockquote{margin-top:16px}
   .sol{margin-top:44px;gap:56px}
   .sol-img{height:320px}
@@ -654,7 +667,20 @@ td small{color:var(--mute)}
     </div>
 
     <div class="sol fade">
-      <div class="sol-img duo"><img loading="lazy" src="assets/img/hutech-practice-laptops.webp" alt="Thực hành đăng tin tuyển dụng trên máy tính"><span class="tag">01</span></div>
+      <div class="sol-img art"><svg class="sv" viewBox="0 0 536 400" role="img" aria-label="Minh hoạ tin tuyển dụng nổi bật thu hút ứng viên">
+        <rect class="sh" x="44" y="44" width="372" height="262" rx="14" fill="#fff"/>
+        <rect x="68" y="68" width="58" height="58" rx="12" fill="#FDF3F1"/><g transform="translate(83 83)" fill="none" stroke="#BA130D" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="0" y="7" width="28" height="20" rx="3"/><path d="M9 7V3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4M0 15h28"/></g>
+        <text x="142" y="92" font-size="18" font-weight="800">Chuyên viên Marketing</text>
+        <text x="142" y="116" font-size="14.5" class="m">TP.HCM · Toàn thời gian</text>
+        <rect x="68" y="144" width="98" height="32" rx="16" fill="#BA130D"/><text x="117" y="165" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Hot Jobs</text>
+        <rect x="176" y="144" width="112" height="32" rx="16" fill="#FDF3F1" stroke="#F3C6C2"/><text x="232" y="165" font-size="14" font-weight="700" fill="#A7100B" text-anchor="middle">Tuyển Gấp</text>
+        <rect x="68" y="196" width="300" height="9" rx="4.5" fill="#E3D8D4"/><rect x="68" y="216" width="210" height="9" rx="4.5" fill="#E3D8D4"/>
+        <rect x="68" y="246" width="160" height="40" rx="8" fill="#BA130D"/><text x="148" y="272" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Ứng tuyển ngay</text>
+        <g class="fl"><circle class="ring" cx="438" cy="84" r="42" fill="none" stroke="#BA130D" stroke-width="2"/><circle cx="438" cy="84" r="42" fill="#BA130D"/>
+          <g transform="translate(414 60) scale(2)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g></g>
+        <g class="fl d1"><rect class="sh" x="270" y="236" width="232" height="62" rx="14" fill="#fff"/><circle cx="301" cy="267" r="19" fill="#F3C6C2"/><circle cx="301" cy="262.82" r="6.08" fill="#A7100B"/><path d="M289.98 278.78a11.02 9.5 0 0 1 22.04 0Z" fill="#A7100B"/><text x="330" y="272" font-size="15.5" font-weight="700">Ứng viên mới</text><circle cx="476" cy="267" r="12" fill="#BA130D"/><path d="M470.96 267l3.5999999999999996 3.84 6.6000000000000005 -7.4399999999999995" fill="none" stroke="#fff" stroke-width="2.4000000000000004" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g class="fl d2"><rect class="sh" x="212" y="316" width="250" height="62" rx="14" fill="#fff"/><circle cx="243" cy="347" r="19" fill="#BA130D"/><circle cx="243" cy="342.82" r="6.08" fill="#fff"/><path d="M231.98 358.78a11.02 9.5 0 0 1 22.04 0Z" fill="#fff"/><text x="272" y="352" font-size="15.5" font-weight="700">AI gợi ý phù hợp</text><circle cx="436" cy="347" r="12" fill="#BA130D"/><path d="M430.96 347l3.5999999999999996 3.84 6.6000000000000005 -7.4399999999999995" fill="none" stroke="#fff" stroke-width="2.4000000000000004" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </svg><span class="tag">01</span></div>
       <div class="sol-txt">
         <span class="k">Thu hút ứng viên tiềm năng</span>
         <h3>Đăng tin tuyển dụng</h3>
@@ -669,7 +695,18 @@ td small{color:var(--mute)}
     </div>
 
     <div class="sol fade">
-      <div class="sol-img duo"><img loading="lazy" src="assets/img/hutech-practice-session.webp" alt="Sàng lọc hồ sơ ứng viên"><span class="tag">02</span></div>
+      <div class="sol-img art art-red"><svg class="sv" viewBox="0 0 536 400" role="img" aria-label="Minh hoạ tìm kiếm và chọn hồ sơ ứng viên">
+        <rect class="sh" x="34" y="34" width="468" height="56" rx="28" fill="#fff"/>
+        <g fill="none" stroke="#6F6461" stroke-width="2.6" stroke-linecap="round"><circle cx="63" cy="60" r="8"/><path d="m69 66 7 7"/></g>
+        <text x="90" y="68" font-size="16.5" class="m">Chuyên viên Kinh doanh</text>
+        <rect x="406" y="42" width="88" height="40" rx="20" fill="#BA130D"/><text x="450" y="67" font-size="15.5" font-weight="700" fill="#fff" text-anchor="middle">Tìm</text>
+        <rect x="34" y="106" width="116" height="34" rx="17" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.55)"/><text x="92" y="128" font-size="14.5" font-weight="600" fill="#fff" text-anchor="middle">Ngành nghề</text><rect x="158" y="106" width="122" height="34" rx="17" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.55)"/><text x="219" y="128" font-size="14.5" font-weight="600" fill="#fff" text-anchor="middle">Kinh nghiệm</text><rect x="288" y="106" width="98" height="34" rx="17" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.55)"/><text x="337" y="128" font-size="14.5" font-weight="600" fill="#fff" text-anchor="middle">Địa điểm</text><rect x="394" y="106" width="108" height="34" rx="17" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.55)"/><text x="448" y="128" font-size="14.5" font-weight="600" fill="#fff" text-anchor="middle">Mức lương</text>
+        <g opacity=".72"><rect class="sh" x="46" y="186" width="142" height="134" rx="14" fill="#fff"/><circle cx="117" cy="220" r="20" fill="#F7F3F1"/><circle cx="117" cy="215.6" r="6.4" fill="#cbbdb8"/><path d="M105.4 232.4a11.6 10 0 0 1 23.2 0Z" fill="#cbbdb8"/><rect x="77" y="254" width="80" height="9" rx="4.5" fill="#cbbdb8"/><rect x="67" y="274" width="100" height="9" rx="4.5" fill="#E3D8D4"/><rect x="82" y="292" width="70" height="9" rx="4.5" fill="#E3D8D4"/><rect class="sh" x="348" y="186" width="142" height="134" rx="14" fill="#fff"/><circle cx="419" cy="220" r="20" fill="#F7F3F1"/><circle cx="419" cy="215.6" r="6.4" fill="#cbbdb8"/><path d="M407.4 232.4a11.6 10 0 0 1 23.2 0Z" fill="#cbbdb8"/><rect x="379" y="254" width="80" height="9" rx="4.5" fill="#cbbdb8"/><rect x="369" y="274" width="100" height="9" rx="4.5" fill="#E3D8D4"/><rect x="384" y="292" width="70" height="9" rx="4.5" fill="#E3D8D4"/></g>
+        <g class="fl"><rect class="sh" x="168" y="162" width="200" height="216" rx="14" fill="#fff"/><circle cx="268" cy="204" r="28" fill="#F3C6C2"/><circle cx="268" cy="197.84" r="8.96" fill="#A7100B"/><path d="M251.76 221.36a16.24 14 0 0 1 32.48 0Z" fill="#A7100B"/>
+          <rect x="218" y="244" width="100" height="10" rx="5" fill="#292525"/><rect x="198" y="264" width="140" height="9" rx="4.5" fill="#E3D8D4"/><rect x="198" y="282" width="140" height="9" rx="4.5" fill="#E3D8D4"/><rect x="198" y="300" width="96" height="9" rx="4.5" fill="#E3D8D4"/>
+          <rect x="196" y="324" width="144" height="36" rx="18" fill="#FDF3F1"/><circle cx="218" cy="342" r="11" fill="#BA130D"/><path d="M213.38 342l3.3 3.52 6.050000000000001 -6.82" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="238" y="347" font-size="15" font-weight="700" fill="#A7100B">Phù hợp</text></g>
+        <g class="fl d1"><circle cx="396" cy="298" r="38" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="8"/><path d="m424 326 32 32" stroke="#fff" stroke-width="13" stroke-linecap="round"/></g>
+      </svg><span class="tag">02</span></div>
       <div class="sol-txt">
         <span class="k">Chọn và tìm kiếm nhân tài</span>
         <h3>Chủ động tìm ứng viên (Search CV)</h3>
@@ -683,7 +720,18 @@ td small{color:var(--mute)}
     </div>
 
     <div class="sol fade">
-      <div class="sol-img duo"><img loading="lazy" src="assets/img/hutech-company-tour.webp" alt="Hoạt động thương hiệu nhà tuyển dụng"><span class="tag">03</span></div>
+      <div class="sol-img art"><svg class="sv" viewBox="0 0 536 400" role="img" aria-label="Minh hoạ logo và banner doanh nghiệp hiển thị nổi bật">
+        <rect class="sh" x="56" y="34" width="424" height="282" rx="14" fill="#fff"/>
+        <circle cx="78" cy="54" r="5" fill="#BA130D"/><circle cx="94" cy="54" r="5" fill="#F3C6C2"/><circle cx="110" cy="54" r="5" fill="#E3D8D4"/><rect x="130" y="49" width="200" height="10" rx="5" fill="#F7F3F1"/>
+        <rect x="76" y="74" width="384" height="134" rx="10" fill="#BA130D"/><path d="M360 74h90a10 10 0 0 1 10 10v114a10 10 0 0 1-10 10H300Z" fill="#A7100B"/>
+        <rect x="96" y="94" width="94" height="94" rx="12" fill="#fff"/><g transform="translate(119 104)" fill="none" stroke="#BA130D" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 46V8l22-6v44M26 18h18v28M0 46h48M12 16h6M12 26h6M12 36h6M33 28h4M33 37h4"/></g><text x="143" y="176" font-size="14" font-weight="800" fill="#BA130D" text-anchor="middle">LOGO</text>
+        <text x="210" y="122" font-size="20" font-weight="800" fill="#fff">Banner của bạn</text>
+        <rect x="210" y="142" width="196" height="38" rx="19" fill="#fff"/><text x="308" y="166" font-size="14.5" font-weight="700" fill="#BA130D" text-anchor="middle">Vị trí đang tuyển →</text>
+        <rect x="76" y="226" width="118" height="72" rx="8" fill="#fff" stroke="#E3D8D4"/><rect x="88" y="240" width="22" height="22" rx="5" fill="#F3C6C2"/><rect x="118" y="243" width="62" height="7" rx="3.5" fill="#cbbdb8"/><rect x="118" y="255" width="42" height="7" rx="3.5" fill="#E3D8D4"/><rect x="88" y="276" width="92" height="7" rx="3.5" fill="#E3D8D4"/><rect x="209" y="226" width="118" height="72" rx="8" fill="#fff" stroke="#E3D8D4"/><rect x="221" y="240" width="22" height="22" rx="5" fill="#F3C6C2"/><rect x="251" y="243" width="62" height="7" rx="3.5" fill="#cbbdb8"/><rect x="251" y="255" width="42" height="7" rx="3.5" fill="#E3D8D4"/><rect x="221" y="276" width="92" height="7" rx="3.5" fill="#E3D8D4"/><rect x="342" y="226" width="118" height="72" rx="8" fill="#fff" stroke="#E3D8D4"/><rect x="354" y="240" width="22" height="22" rx="5" fill="#F3C6C2"/><rect x="384" y="243" width="62" height="7" rx="3.5" fill="#cbbdb8"/><rect x="384" y="255" width="42" height="7" rx="3.5" fill="#E3D8D4"/><rect x="354" y="276" width="92" height="7" rx="3.5" fill="#E3D8D4"/>
+        <g class="fl"><path d="m384 166 0 38 10-9 8 17 9-4-8-17 13-1Z" fill="#292525" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>
+        <g class="fl d1"><circle class="ring" cx="478" cy="52" r="32" fill="none" stroke="#BA130D" stroke-width="2"/><circle cx="478" cy="52" r="32" fill="#BA130D"/><path d="m478 34 5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5-11.2-5.9-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8Z" fill="#fff"/></g>
+        <g class="fl d2"><rect class="sh" x="196" y="322" width="294" height="56" rx="28" fill="#fff"/><circle cx="226" cy="350" r="14" fill="#BA130D"/><path d="M220.12 350l4.2 4.48 7.700000000000001 -8.68" fill="none" stroke="#fff" stroke-width="2.8000000000000003" stroke-linecap="round" stroke-linejoin="round"/><text x="252" y="356" font-size="16" font-weight="700">Nhà tuyển dụng nổi bật</text></g>
+      </svg><span class="tag">03</span></div>
       <div class="sol-txt">
         <span class="k">Tạo ấn tượng lâu dài</span>
         <h3>Quảng bá thương hiệu tuyển dụng</h3>
@@ -808,10 +856,14 @@ td small{color:var(--mute)}
         <div class="duo"><img loading="lazy" src="assets/img/hutech-company-tour.webp" alt="Company Tour tại doanh nghiệp"></div>
       </div>
       <div class="edu-txt">
+        <div>
         <span class="label">Ươm mầm nhân lực trẻ</span>
         <h3>Từ Sinh Viên Đến Ứng Viên</h3>
         <p class="sub">Sẵn sàng nghề nghiệp trong thời đại AI</p>
         <p>HR1Vietnam Education hợp tác với các trường đại học qua Company Tour &amp; đào tạo thực chiến, Workshop &amp; Webinar và hành trình đào tạo thiết kế theo nhu cầu. Sinh viên được thực hành nghiệp vụ tuyển dụng thật: đăng tin trên HR1Jobs, tìm ứng viên, sàng lọc CV, phỏng vấn và đánh giá.</p>
+        <a class="more" href="https://education.hr1vietnam.com/" target="_blank" rel="noopener">Tìm hiểu chương trình ↗</a>
+        </div>
+        <div>
         <ul class="ticks">
           <li>Kỹ năng ứng tuyển: CV, phỏng vấn, phương pháp S.T.A.R</li>
           <li>Tuyển dụng &amp; nhân sự thực chiến tại doanh nghiệp</li>
@@ -819,7 +871,7 @@ td small{color:var(--mute)}
         </ul>
         <blockquote>Doanh nghiệp không chỉ tuyển được người hôm nay, mà còn tiếp cận nguồn nhân lực trẻ đã được chuẩn bị kỹ năng cho ngày mai.</blockquote>
         <div class="uni"><span>ĐỐI TÁC HỌC THUẬT</span><img src="assets/img/nttu-logo.svg" alt="Đại học Nguyễn Tất Thành"><img src="assets/img/ou-logo.png" alt="Đại học Mở TP.HCM"></div>
-        <a class="more" href="https://education.hr1vietnam.com/" target="_blank" rel="noopener">Tìm hiểu chương trình ↗</a>
+        </div>
       </div>
     </div>
   </div>
