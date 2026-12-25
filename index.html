@@ -389,6 +389,14 @@ td small{color:var(--mute)}
 /* Minh hoạ 3 giải pháp (SVG) */
 .art{border-radius:6px;background:radial-gradient(rgba(186,19,13,.13) 1.4px,transparent 1.6px) 0 0/20px 20px,var(--blush)}
 .art-red{background:radial-gradient(rgba(255,255,255,.13) 1.4px,transparent 1.6px) 0 0/20px 20px,linear-gradient(135deg,var(--red),#8F0C08)}
+/* Mục 01: ảnh GIF quay website trong khung trình duyệt; --h là chiều cao khung */
+.art-shot{--h:350px;display:flex;align-items:center;justify-content:center;padding-left:46px}
+.shot{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(80,10,6,.2)}
+.shot-bar{height:26px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line)}
+.shot-bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.shot-bar i:first-child{background:var(--red)}.shot-bar i:nth-child(2){background:var(--rose)}
+.shot-bar span{margin-left:8px;font-size:11px;font-weight:600;line-height:1;color:var(--mute)}
+.shot img{height:calc(var(--h) - 26px);width:auto;max-width:none}
 .sv{display:block;width:100%;height:100%}
 .sv text{font-family:var(--font);fill:var(--ink)}
 .about-img .sv text{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
@@ -486,6 +494,7 @@ td small{color:var(--mute)}
   .stat b{font-size:32px}.bars{height:58px}
   .about-img{height:300px}
   .sol-img{height:260px}
+  .art-shot{--h:232px;padding-left:22px}
   .sol{margin-top:56px}
   .steps{grid-template-columns:1fr;row-gap:0}
   .step{display:grid;grid-template-columns:56px 1fr;gap:0 18px;padding:0 0 28px;position:relative}
@@ -547,6 +556,7 @@ td small{color:var(--mute)}
   .edu-txt blockquote{margin-top:16px}
   .sol{margin-top:44px;gap:56px}
   .sol-img{height:320px}
+  .art-shot{--h:284px}
   .free{margin-top:0}
   .free-wrap{break-before:page;height:calc(var(--pg) - 60px);display:flex;flex-direction:column;justify-content:center;gap:72px}
   .free-wrap::before{content:"03 · GIẢI PHÁP DỊCH VỤ";font-size:12.5px;font-weight:700;letter-spacing:.18em;color:var(--red)}
@@ -705,20 +715,7 @@ td small{color:var(--mute)}
     </div>
 
     <div class="sol fade">
-      <div class="sol-img art"><svg class="sv" viewBox="0 0 536 400" role="img" aria-label="Minh hoạ tin tuyển dụng nổi bật thu hút ứng viên">
-        <rect class="sh" x="44" y="44" width="372" height="262" rx="14" fill="#fff"/>
-        <rect x="68" y="68" width="58" height="58" rx="12" fill="#FDF3F1"/><g transform="translate(83 83)" fill="none" stroke="#BA130D" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="0" y="7" width="28" height="20" rx="3"/><path d="M9 7V3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4M0 15h28"/></g>
-        <text x="142" y="92" font-size="18" font-weight="800">Chuyên viên Marketing</text>
-        <text x="142" y="116" font-size="14.5" class="m">TP.HCM · Toàn thời gian</text>
-        <rect x="68" y="144" width="98" height="32" rx="16" fill="#BA130D"/><text x="117" y="165" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Hot Jobs</text>
-        <rect x="176" y="144" width="112" height="32" rx="16" fill="#FDF3F1" stroke="#F3C6C2"/><text x="232" y="165" font-size="14" font-weight="700" fill="#A7100B" text-anchor="middle">Tuyển Gấp</text>
-        <rect x="68" y="196" width="300" height="9" rx="4.5" fill="#E3D8D4"/><rect x="68" y="216" width="210" height="9" rx="4.5" fill="#E3D8D4"/>
-        <rect x="68" y="246" width="160" height="40" rx="8" fill="#BA130D"/><text x="148" y="272" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Ứng tuyển ngay</text>
-        <g class="fl"><circle class="ring" cx="438" cy="84" r="42" fill="none" stroke="#BA130D" stroke-width="2"/><circle cx="438" cy="84" r="42" fill="#BA130D"/>
-          <g transform="translate(414 60) scale(2)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g></g>
-        <g class="fl d1"><rect class="sh" x="270" y="236" width="232" height="62" rx="14" fill="#fff"/><circle cx="301" cy="267" r="19" fill="#F3C6C2"/><circle cx="301" cy="262.82" r="6.08" fill="#A7100B"/><path d="M289.98 278.78a11.02 9.5 0 0 1 22.04 0Z" fill="#A7100B"/><text x="330" y="272" font-size="15.5" font-weight="700">Ứng viên mới</text><circle cx="476" cy="267" r="12" fill="#BA130D"/><path d="M470.96 267l3.5999999999999996 3.84 6.6000000000000005 -7.4399999999999995" fill="none" stroke="#fff" stroke-width="2.4000000000000004" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <g class="fl d2"><rect class="sh" x="212" y="316" width="250" height="62" rx="14" fill="#fff"/><circle cx="243" cy="347" r="19" fill="#BA130D"/><circle cx="243" cy="342.82" r="6.08" fill="#fff"/><path d="M231.98 358.78a11.02 9.5 0 0 1 22.04 0Z" fill="#fff"/><text x="272" y="352" font-size="15.5" font-weight="700">AI gợi ý phù hợp</text><circle cx="436" cy="347" r="12" fill="#BA130D"/><path d="M430.96 347l3.5999999999999996 3.84 6.6000000000000005 -7.4399999999999995" fill="none" stroke="#fff" stroke-width="2.4000000000000004" stroke-linecap="round" stroke-linejoin="round"/></g>
-      </svg><span class="tag">01</span></div>
+      <div class="sol-img art art-shot"><div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>hr1jobs.com</span></div><img src="assets/img/hr1jobs-demo.gif" width="544" height="393" loading="lazy" alt="Tin tuyển dụng hiển thị trên website HR1Jobs"></div><span class="tag">01</span></div>
       <div class="sol-txt">
         <span class="k">Thu hút ứng viên tiềm năng</span>
         <h3>Đăng tin tuyển dụng</h3>
