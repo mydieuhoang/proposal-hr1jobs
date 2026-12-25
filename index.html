@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HR1Jobs - Giải pháp tuyển dụng</title>
-<meta name="description" content="HR1Jobs – Giải pháp tuyển dụng trực tuyến ứng dụng AI, đồng hành cùng doanh nghiệp từ tin đăng đầu tiên đến nhân sự phù hợp.">
+<meta name="description" content="HR1Jobs – Giải pháp tuyển dụng trực tuyến đồng hành cùng doanh nghiệp từ tin đăng đầu tiên đến nhân sự phù hợp.">
 <meta property="og:title" content="HR1Jobs - Giải pháp tuyển dụng">
-<meta property="og:description" content="Kết nối nhân tài. Phát triển đội ngũ. Giải pháp tuyển dụng ứng dụng AI từ HR1Jobs – HR1Vietnam Holdings.">
+<meta property="og:description" content="Nền tảng tuyển dụng trực tuyến thông minh hàng đầu tại Việt Nam. Giải pháp tuyển dụng trực tuyến đồng hành cùng doanh nghiệp từ tin đăng đầu tiên đến nhân sự phù hợp.">
 <meta property="og:image" content="https://mydieuhoang.github.io/proposal-hr1jobs/assets/img/og-cover.png">
 <meta name="theme-color" content="#BA130D">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -65,8 +65,8 @@ section{position:relative}
 .hero-l{background:var(--red);color:#fff;padding:72px 56px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
 .hero-l .yr{position:absolute;top:72px;right:56px;font-size:28px;font-weight:700;opacity:.9}
 .hero-l .logo{height:40px;width:auto}
-.hero-l .kicker{font-size:13px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;margin-top:64px;opacity:.9}
-.hero-l h1{font-size:clamp(30px,3.3vw,50px);font-weight:800;margin:18px 0 22px;letter-spacing:-.015em;text-wrap:initial}
+.hero-l .kicker{font-size:clamp(17px,1.85vw,30px);line-height:1.3;font-weight:800;text-transform:uppercase;margin-top:56px}
+.hero-l h1{font-size:clamp(40px,4.2vw,68px);font-weight:800;text-transform:uppercase;margin:10px 0 22px;letter-spacing:-.015em;text-wrap:initial}
 .hero-l h1 span{white-space:nowrap}
 .hero-l p{font-size:17px;opacity:.92;max-width:440px}
 .hero-l .rule{width:72px;height:3px;background:#fff;margin:28px 0}
@@ -78,26 +78,22 @@ section{position:relative}
 .for:not([hidden])+.hero-foot{border-top:0;padding-top:0;margin-top:20px}
 .for b{font-weight:700}
 .hero-r{position:relative}
-/* Ảnh bìa vẽ bằng SVG/CSS; --u co giãn theo khung */
-.cover{position:absolute;inset:0;overflow:hidden;container-type:size;background:linear-gradient(180deg,#fff 0%,#FFF8F6 45%,#FBE6E2 100%)}
-.cover>*{--u:min(1cqw,1.3cqh)}
-.cv-city{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--u)*36)}
-.cv-net{position:absolute;right:calc(var(--u)*4);bottom:calc(var(--u)*37.5);width:calc(var(--u)*33)}
-.cv-phone{position:absolute;right:calc(var(--u)*7);bottom:0;width:calc(var(--u)*23);filter:drop-shadow(0 18px 30px rgba(80,10,6,.28))}
-.cv-txt{position:absolute;left:calc(var(--u)*7);top:50%;transform:translateY(-50%);color:var(--red);font-weight:800;text-transform:uppercase}
-.cv-s{font-size:calc(var(--u)*3.2);line-height:1.3}
-.cv-b{font-size:calc(var(--u)*7.4);line-height:1.16;letter-spacing:-.015em;margin-top:calc(var(--u)*1.2);white-space:nowrap}
-.cv-txt ul{list-style:none;display:grid;gap:calc(var(--u)*1.5);margin-top:calc(var(--u)*4)}
-.cv-txt li{display:flex;align-items:center;gap:calc(var(--u)*1.8);width:calc(var(--u)*50);padding:calc(var(--u)*1.7) calc(var(--u)*5) calc(var(--u)*1.7) calc(var(--u)*2.4);background:var(--red);color:#fff;font-size:calc(var(--u)*2.35);font-weight:700;line-height:1.3;text-transform:none;white-space:nowrap;clip-path:polygon(0 0,calc(100% - var(--u)*3) 0,100% 50%,calc(100% - var(--u)*3) 100%,0 100%)}
-.cv-txt li:nth-child(2){background:var(--deep)}
-.cv-txt li:nth-child(3){background:#8F0C08}
-.cv-txt li svg{width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);flex:none}
+/* Ảnh bìa: ảnh tập thể giữ trọn chiều ngang ở dưới, 3 slogan xếp dọc ở trên.
+   --u co giãn theo khung, --ph là chiều cao ảnh */
+.cover{position:absolute;inset:0;overflow:hidden;container-type:size;background:#fff}
+.cover>*{--u:min(1cqw,1.3cqh);--ph:min(55.2cqw,70cqh)}
+.cv-photo{position:absolute;left:0;bottom:0;width:100%;height:var(--ph);object-fit:cover;object-position:50% 70%}
+.cover::after{content:"";position:absolute;left:0;right:0;bottom:calc(min(55.2cqw,70cqh)*.84);height:calc(min(55.2cqw,70cqh)*.16 + 1px);background:linear-gradient(#fff,rgba(255,255,255,0))}
+.cv-list{position:absolute;z-index:1;left:calc(var(--u)*5);top:0;height:calc(100% - var(--ph));list-style:none;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.1)}
+.cv-list li{display:flex;align-items:center;gap:calc(var(--u)*1.7);width:calc(var(--u)*48);padding:calc(var(--u)*1.2) calc(var(--u)*4) calc(var(--u)*1.2) calc(var(--u)*2.4);background:var(--red);color:#fff;font-size:calc(var(--u)*2.3);font-weight:700;line-height:1.3;white-space:nowrap;clip-path:polygon(0 0,calc(100% - var(--u)*2.6) 0,100% 50%,calc(100% - var(--u)*2.6) 100%,0 100%)}
+.cv-list li:nth-child(2){background:var(--deep)}
+.cv-list li:nth-child(3){background:#8F0C08}
+.cv-list li svg{width:calc(var(--u)*3.1);height:calc(var(--u)*3.1);flex:none}
 @container (max-width:600px){
   .cover>*{--u:1.2cqw}
-  .cv-phone,.cv-net{display:none}
-  .cv-s{font-size:calc(var(--u)*3.6)}
-  .cv-txt li{width:calc(var(--u)*62);font-size:calc(var(--u)*3.2);padding-top:calc(var(--u)*2);padding-bottom:calc(var(--u)*2)}
-  .cv-txt li svg{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4)}
+  .cv-list{gap:calc(var(--u)*1.7)}
+  .cv-list li{width:calc(var(--u)*56);font-size:calc(var(--u)*2.95);padding-top:calc(var(--u)*1.8);padding-bottom:calc(var(--u)*1.8)}
+  .cv-list li svg{width:calc(var(--u)*4);height:calc(var(--u)*4)}
 }
 .hero-r .sq{position:absolute;background:var(--red)}
 .hero-r .sq1{width:96px;height:96px;right:0;top:0}
@@ -363,9 +359,8 @@ td small{color:var(--mute)}
 .hero-l::after{width:460px;height:460px;bottom:-180px;right:-160px;background:radial-gradient(circle,rgba(120,0,0,.55),rgba(120,0,0,0) 65%);animation:floaty 15s ease-in-out infinite alternate-reverse}
 .hero-l h1 .shine{background:linear-gradient(100deg,#fff 0%,#fff 42%,#FFC4B8 50%,#fff 58%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
 .hero-l .rule{background:linear-gradient(90deg,#fff,#FFB38F)}
-.cv-net{animation:bob 5s ease-in-out infinite alternate}
-.cv-txt li{animation:slidein .7s cubic-bezier(.2,.8,.2,1) both}
-.cv-txt li:nth-child(2){animation-delay:.15s}.cv-txt li:nth-child(3){animation-delay:.3s}
+.cv-list li{animation:slidein .7s cubic-bezier(.2,.8,.2,1) both}
+.cv-list li:nth-child(2){animation-delay:.15s}.cv-list li:nth-child(3){animation-delay:.3s}
 @keyframes slidein{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 .hero-r .sq1{background:var(--red);box-shadow:0 0 0 1px var(--red)}
 .hero-r .sq2{box-shadow:0 0 0 1px var(--deep)}
@@ -480,6 +475,7 @@ td small{color:var(--mute)}
   .hero-l .yr{top:48px;right:24px;font-size:20px}
   .hero-l .kicker{margin-top:44px}
   .hero-r{min-height:400px}
+  .hero-l h1{margin-top:6px}
   .hero-r .sq1{width:64px;height:64px}
   .hero-r .sq2{width:32px;height:32px;right:64px;top:64px}
   .toc-main{padding:64px 24px}
@@ -534,8 +530,9 @@ td small{color:var(--mute)}
   .hero-r{flex:none;width:100%;aspect-ratio:1600/1067;margin-bottom:78px}
   .hero-foot{position:absolute;left:0;right:0;bottom:0;height:78px;margin:0!important;padding:0 70px!important;border:0!important;background:var(--red);align-items:center;justify-content:space-between;font-size:15px;opacity:1;color:rgba(255,255,255,.9)}
   .for{margin-top:0}
-  .hero-l .kicker{margin-top:90px}
-  .hero-l h1{font-size:62px}
+  .hero-l .kicker{margin-top:80px;font-size:34px}
+  .hero-l h1{font-size:76px}
+  .cv-list{left:70px}
   .hero-l p{font-size:19px}
   .toc{height:var(--pg)}
   .contact{height:var(--pg);display:flex;flex-direction:column;justify-content:center}
@@ -584,10 +581,10 @@ td small{color:var(--mute)}
     <div>
       <img class="logo" src="assets/img/hr1jobs-white.png" alt="HR1Jobs">
       <div class="yr">2026</div>
-      <div class="kicker">Giải pháp tuyển dụng</div>
-      <h1><span>Kết nối nhân tài.</span><br><span class="shine">Phát triển đội ngũ.</span></h1>
+      <div class="kicker">Nền tảng tuyển dụng<br>trực tuyến thông minh</div>
+      <h1><span>Hàng đầu</span><br><span class="shine">tại Việt Nam</span></h1>
       <div class="rule"></div>
-      <p>Giải pháp tuyển dụng trực tuyến ứng dụng AI, đồng hành cùng doanh nghiệp từ tin đăng đầu tiên đến nhân sự phù hợp.</p>
+      <p>Giải pháp tuyển dụng trực tuyến đồng hành cùng doanh nghiệp từ tin đăng đầu tiên đến nhân sự phù hợp.</p>
     </div>
     <div>
     <div class="for" id="forBox">
@@ -602,16 +599,8 @@ td small{color:var(--mute)}
   </div>
   <div class="hero-r">
     <div class="cover">
-      <svg class="cv-city" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-10 420V214H8V180h3V214H28V166L68 144V233L128 211V253H178V225H222V241H240V225H276V241H295V165H342V209H371V175h3V209H403V171H415V155H441V171H454V192H500V225H539V274H599V236H677V168H716V257H735V241H774V257H794V129H866V176L946 154V201H958V185H982V201H995V171L1073 149V290H1148V197H1226V420Z" fill="#F8DEDA"/><path d="M-10 420V247L61 225V210H118V273H179V286L258 264V315H323V248L403 226V301H471V346L545 324V316L628 294V331H660V297h3V331H694V334H707V318H735V334H749V234H832V217H912V280H934V264H978V280H1000V274H1080V217H1157V221H1226V420Z" fill="#F0C2BC"/><path d="M25 255h6v8h-6zM-1 272h6v8h-6zM12 272h6v8h-6zM25 272h6v8h-6zM38 272h6v8h-6zM12 289h6v8h-6zM25 289h6v8h-6zM38 289h6v8h-6zM-1 306h6v8h-6zM12 306h6v8h-6zM25 306h6v8h-6zM38 306h6v8h-6zM-1 323h6v8h-6zM12 323h6v8h-6zM25 323h6v8h-6zM-1 340h6v8h-6zM-1 357h6v8h-6zM12 357h6v8h-6zM-1 374h6v8h-6zM12 374h6v8h-6zM25 374h6v8h-6zM38 374h6v8h-6zM12 391h6v8h-6zM38 391h6v8h-6zM70 240h6v8h-6zM96 240h6v8h-6zM83 257h6v8h-6zM96 257h6v8h-6zM70 274h6v8h-6zM83 274h6v8h-6zM83 291h6v8h-6zM70 308h6v8h-6zM96 308h6v8h-6zM70 325h6v8h-6zM83 325h6v8h-6zM96 325h6v8h-6zM70 342h6v8h-6zM83 342h6v8h-6zM70 359h6v8h-6zM70 376h6v8h-6zM96 376h6v8h-6zM83 393h6v8h-6zM96 393h6v8h-6zM127 303h6v8h-6zM140 303h6v8h-6zM153 303h6v8h-6zM166 303h6v8h-6zM127 320h6v8h-6zM166 320h6v8h-6zM127 337h6v8h-6zM140 337h6v8h-6zM166 337h6v8h-6zM127 354h6v8h-6zM140 354h6v8h-6zM153 354h6v8h-6zM166 354h6v8h-6zM127 371h6v8h-6zM153 371h6v8h-6zM166 371h6v8h-6zM166 388h6v8h-6zM127 405h6v8h-6zM140 405h6v8h-6zM153 405h6v8h-6zM188 294h6v8h-6zM201 294h6v8h-6zM227 294h6v8h-6zM201 311h6v8h-6zM227 311h6v8h-6zM240 311h6v8h-6zM188 328h6v8h-6zM240 328h6v8h-6zM188 345h6v8h-6zM201 345h6v8h-6zM214 345h6v8h-6zM188 362h6v8h-6zM201 362h6v8h-6zM214 362h6v8h-6zM227 362h6v8h-6zM188 379h6v8h-6zM201 379h6v8h-6zM214 379h6v8h-6zM188 396h6v8h-6zM201 396h6v8h-6zM240 396h6v8h-6zM280 345h6v8h-6zM293 345h6v8h-6zM306 345h6v8h-6zM293 362h6v8h-6zM306 362h6v8h-6zM306 379h6v8h-6zM267 396h6v8h-6zM306 396h6v8h-6zM332 256h6v8h-6zM345 256h6v8h-6zM358 256h6v8h-6zM371 256h6v8h-6zM384 256h6v8h-6zM358 273h6v8h-6zM332 290h6v8h-6zM358 290h6v8h-6zM345 307h6v8h-6zM371 307h6v8h-6zM384 307h6v8h-6zM384 324h6v8h-6zM332 341h6v8h-6zM345 341h6v8h-6zM358 341h6v8h-6zM371 341h6v8h-6zM384 341h6v8h-6zM332 358h6v8h-6zM345 358h6v8h-6zM358 358h6v8h-6zM371 358h6v8h-6zM332 375h6v8h-6zM345 375h6v8h-6zM371 375h6v8h-6zM332 392h6v8h-6zM345 392h6v8h-6zM371 392h6v8h-6zM384 392h6v8h-6zM412 331h6v8h-6zM425 331h6v8h-6zM438 331h6v8h-6zM425 348h6v8h-6zM438 348h6v8h-6zM451 348h6v8h-6zM412 365h6v8h-6zM451 365h6v8h-6zM412 382h6v8h-6zM425 382h6v8h-6zM438 382h6v8h-6zM412 399h6v8h-6zM532 354h6v8h-6zM480 371h6v8h-6zM519 371h6v8h-6zM532 371h6v8h-6zM480 388h6v8h-6zM506 388h6v8h-6zM519 388h6v8h-6zM480 405h6v8h-6zM493 405h6v8h-6zM532 405h6v8h-6zM567 324h6v8h-6zM580 324h6v8h-6zM593 324h6v8h-6zM606 324h6v8h-6zM567 341h6v8h-6zM580 341h6v8h-6zM567 358h6v8h-6zM580 358h6v8h-6zM606 358h6v8h-6zM554 375h6v8h-6zM567 375h6v8h-6zM593 375h6v8h-6zM554 392h6v8h-6zM567 392h6v8h-6zM593 392h6v8h-6zM637 361h6v8h-6zM650 361h6v8h-6zM676 361h6v8h-6zM637 378h6v8h-6zM637 395h6v8h-6zM703 348h6v8h-6zM716 348h6v8h-6zM729 348h6v8h-6zM703 382h6v8h-6zM729 382h6v8h-6zM716 399h6v8h-6zM758 264h6v8h-6zM771 264h6v8h-6zM810 264h6v8h-6zM758 281h6v8h-6zM784 281h6v8h-6zM797 281h6v8h-6zM784 298h6v8h-6zM797 298h6v8h-6zM758 315h6v8h-6zM771 315h6v8h-6zM758 332h6v8h-6zM771 332h6v8h-6zM784 332h6v8h-6zM810 332h6v8h-6zM784 349h6v8h-6zM810 349h6v8h-6zM758 366h6v8h-6zM771 366h6v8h-6zM784 366h6v8h-6zM797 366h6v8h-6zM758 383h6v8h-6zM771 383h6v8h-6zM784 383h6v8h-6zM771 400h6v8h-6zM784 400h6v8h-6zM797 400h6v8h-6zM810 400h6v8h-6zM841 247h6v8h-6zM854 247h6v8h-6zM880 247h6v8h-6zM893 247h6v8h-6zM893 264h6v8h-6zM841 281h6v8h-6zM854 281h6v8h-6zM867 281h6v8h-6zM880 281h6v8h-6zM893 281h6v8h-6zM841 298h6v8h-6zM854 298h6v8h-6zM880 298h6v8h-6zM893 298h6v8h-6zM854 315h6v8h-6zM841 332h6v8h-6zM854 332h6v8h-6zM867 332h6v8h-6zM893 332h6v8h-6zM867 366h6v8h-6zM854 383h6v8h-6zM867 383h6v8h-6zM880 383h6v8h-6zM893 383h6v8h-6zM841 400h6v8h-6zM854 400h6v8h-6zM880 400h6v8h-6zM921 294h6v8h-6zM934 294h6v8h-6zM960 294h6v8h-6zM986 294h6v8h-6zM921 311h6v8h-6zM934 311h6v8h-6zM973 311h6v8h-6zM986 311h6v8h-6zM921 328h6v8h-6zM934 328h6v8h-6zM947 328h6v8h-6zM960 328h6v8h-6zM973 328h6v8h-6zM986 328h6v8h-6zM921 345h6v8h-6zM934 345h6v8h-6zM947 345h6v8h-6zM973 345h6v8h-6zM986 345h6v8h-6zM921 362h6v8h-6zM934 362h6v8h-6zM960 362h6v8h-6zM986 362h6v8h-6zM921 379h6v8h-6zM934 379h6v8h-6zM947 379h6v8h-6zM960 379h6v8h-6zM986 379h6v8h-6zM921 396h6v8h-6zM934 396h6v8h-6zM960 396h6v8h-6zM973 396h6v8h-6zM1035 304h6v8h-6zM1048 304h6v8h-6zM1009 321h6v8h-6zM1022 321h6v8h-6zM1048 321h6v8h-6zM1061 321h6v8h-6zM1009 338h6v8h-6zM1048 338h6v8h-6zM1035 355h6v8h-6zM1048 355h6v8h-6zM1061 355h6v8h-6zM1022 372h6v8h-6zM1048 372h6v8h-6zM1061 372h6v8h-6zM1009 389h6v8h-6zM1022 389h6v8h-6zM1048 389h6v8h-6zM1061 389h6v8h-6zM1048 406h6v8h-6zM1061 406h6v8h-6zM1089 247h6v8h-6zM1102 247h6v8h-6zM1115 247h6v8h-6zM1128 247h6v8h-6zM1102 264h6v8h-6zM1115 264h6v8h-6zM1102 281h6v8h-6zM1128 281h6v8h-6zM1141 281h6v8h-6zM1102 298h6v8h-6zM1115 298h6v8h-6zM1141 298h6v8h-6zM1102 315h6v8h-6zM1115 315h6v8h-6zM1128 315h6v8h-6zM1089 332h6v8h-6zM1089 349h6v8h-6zM1102 349h6v8h-6zM1115 349h6v8h-6zM1128 349h6v8h-6zM1128 366h6v8h-6zM1141 366h6v8h-6zM1102 383h6v8h-6zM1141 383h6v8h-6zM1089 400h6v8h-6zM1102 400h6v8h-6zM1166 251h6v8h-6zM1179 251h6v8h-6zM1192 251h6v8h-6zM1166 268h6v8h-6zM1179 268h6v8h-6zM1166 285h6v8h-6zM1192 285h6v8h-6zM1205 285h6v8h-6zM1166 302h6v8h-6zM1179 302h6v8h-6zM1205 302h6v8h-6zM1192 319h6v8h-6zM1179 336h6v8h-6zM1192 336h6v8h-6zM1205 336h6v8h-6zM1192 353h6v8h-6zM1205 353h6v8h-6zM1166 370h6v8h-6zM1179 370h6v8h-6zM1166 387h6v8h-6zM1192 387h6v8h-6zM1205 387h6v8h-6zM1179 404h6v8h-6zM1205 404h6v8h-6z" fill="#FBE9E6"/><path d="M-10 420V326H18V292h3V326H49V364H145V355H167V339H213V355H236V313H315V365H388V361H484V342H578V366H624V332h3V366H672V325H740V380H838V311H876V277h3V311H917V317H1011V324H1081V327H1179V341H1193V325H1221V341H1236V420Z" fill="#DE8F87"/><path d="M-1 356h6v8h-6zM12 356h6v8h-6zM38 356h6v8h-6zM-1 373h6v8h-6zM25 373h6v8h-6zM38 373h6v8h-6zM-1 390h6v8h-6zM38 390h6v8h-6zM-1 407h6v8h-6zM12 407h6v8h-6zM25 407h6v8h-6zM38 407h6v8h-6zM58 394h6v8h-6zM97 394h6v8h-6zM110 394h6v8h-6zM123 394h6v8h-6zM154 369h6v8h-6zM167 369h6v8h-6zM206 369h6v8h-6zM167 386h6v8h-6zM180 386h6v8h-6zM219 386h6v8h-6zM154 403h6v8h-6zM167 403h6v8h-6zM193 403h6v8h-6zM206 403h6v8h-6zM219 403h6v8h-6zM245 343h6v8h-6zM258 343h6v8h-6zM271 343h6v8h-6zM284 343h6v8h-6zM245 360h6v8h-6zM258 360h6v8h-6zM284 360h6v8h-6zM297 360h6v8h-6zM245 377h6v8h-6zM258 377h6v8h-6zM284 377h6v8h-6zM297 377h6v8h-6zM258 394h6v8h-6zM271 394h6v8h-6zM297 394h6v8h-6zM337 395h6v8h-6zM363 395h6v8h-6zM397 391h6v8h-6zM410 391h6v8h-6zM423 391h6v8h-6zM436 391h6v8h-6zM449 391h6v8h-6zM462 391h6v8h-6zM519 372h6v8h-6zM532 372h6v8h-6zM545 372h6v8h-6zM558 372h6v8h-6zM493 389h6v8h-6zM506 389h6v8h-6zM519 389h6v8h-6zM532 389h6v8h-6zM545 389h6v8h-6zM558 389h6v8h-6zM519 406h6v8h-6zM532 406h6v8h-6zM545 406h6v8h-6zM613 396h6v8h-6zM626 396h6v8h-6zM639 396h6v8h-6zM652 396h6v8h-6zM681 355h6v8h-6zM694 355h6v8h-6zM720 372h6v8h-6zM681 389h6v8h-6zM720 389h6v8h-6zM681 406h6v8h-6zM694 406h6v8h-6zM847 341h6v8h-6zM886 341h6v8h-6zM899 341h6v8h-6zM847 358h6v8h-6zM860 358h6v8h-6zM873 358h6v8h-6zM847 375h6v8h-6zM873 375h6v8h-6zM886 375h6v8h-6zM860 392h6v8h-6zM873 392h6v8h-6zM965 347h6v8h-6zM978 347h6v8h-6zM991 347h6v8h-6zM926 364h6v8h-6zM965 364h6v8h-6zM939 381h6v8h-6zM952 381h6v8h-6zM965 381h6v8h-6zM978 381h6v8h-6zM991 381h6v8h-6zM926 398h6v8h-6zM952 398h6v8h-6zM965 398h6v8h-6zM991 398h6v8h-6zM1020 354h6v8h-6zM1059 354h6v8h-6zM1059 371h6v8h-6zM1020 388h6v8h-6zM1046 388h6v8h-6zM1059 388h6v8h-6zM1020 405h6v8h-6zM1033 405h6v8h-6zM1046 405h6v8h-6zM1059 405h6v8h-6zM1103 357h6v8h-6zM1116 357h6v8h-6zM1129 357h6v8h-6zM1142 357h6v8h-6zM1155 357h6v8h-6zM1090 374h6v8h-6zM1116 374h6v8h-6zM1142 374h6v8h-6zM1155 374h6v8h-6zM1168 374h6v8h-6zM1116 391h6v8h-6zM1155 391h6v8h-6zM1168 391h6v8h-6zM1188 355h6v8h-6zM1201 355h6v8h-6zM1214 355h6v8h-6zM1188 372h6v8h-6zM1201 372h6v8h-6zM1188 389h6v8h-6zM1214 389h6v8h-6zM1214 406h6v8h-6z" fill="#F3C6C2"/></svg>
-      <svg class="cv-net" viewBox="0 0 560 300" aria-hidden="true"><g fill="none" stroke="#BA130D" stroke-width="3" stroke-dasharray="7 10" opacity=".55"><path d="M50 215Q110 60 290 70"/><path d="M290 70Q450 30 515 155"/><path d="M50 215Q300 90 515 155"/></g><circle cx="50" cy="215" r="30" fill="#fff" stroke="#BA130D" stroke-width="4"/><circle cx="50" cy="209" r="8.4" fill="#BA130D"/><path d="M35 231.8a15 13.5 0 0 1 30 0Z" fill="#BA130D"/><circle cx="290" cy="70" r="36" fill="#fff" stroke="#BA130D" stroke-width="4"/><circle cx="290" cy="62.8" r="10.080000000000002" fill="#BA130D"/><path d="M272 90.16a18 16.2 0 0 1 36 0Z" fill="#BA130D"/><circle cx="515" cy="155" r="30" fill="#fff" stroke="#BA130D" stroke-width="4"/><circle cx="515" cy="149" r="8.4" fill="#BA130D"/><path d="M500 171.8a15 13.5 0 0 1 30 0Z" fill="#BA130D"/></svg>
-      <svg class="cv-phone" viewBox="0 0 260 480" aria-hidden="true"><rect x="4" y="4" width="252" height="520" rx="34" fill="#292525"/><rect x="13" y="13" width="234" height="502" rx="26" fill="#fff"/><rect x="96" y="22" width="68" height="14" rx="7" fill="#292525"/>
-        <rect x="26" y="54" width="208" height="40" rx="20" fill="#F7F3F1"/><g fill="none" stroke="#BA130D" stroke-width="2.600" stroke-linecap="round"><circle cx="47" cy="73" r="6.500"/><path d="m52 78 5 5"/></g><rect x="68" y="70" width="92" height="8" rx="4" fill="#cbbdb8"/>
-        <rect x="26" y="110" width="208" height="68" rx="12" fill="#FDF3F1" stroke="#BA130D" stroke-width="2"/><rect x="38" y="124" width="40" height="40" rx="10" fill="#BA130D"/><g transform="translate(46 132)" fill="none" stroke="#fff" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></g><rect x="90" y="130" width="92" height="9" rx="4.500" fill="#292525"/><rect x="90" y="148" width="60" height="8" rx="4" fill="#E3D8D4"/><circle cx="214" cy="144" r="11" fill="#BA130D"/><path d="m209 144 3.500 3.700 6.500-7.400" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="190" width="208" height="68" rx="12" fill="#fff" stroke="#E3D8D4" stroke-width="1.5"/><rect x="38" y="204" width="40" height="40" rx="10" fill="#F3C6C2"/><g transform="translate(46 212)" fill="none" stroke="#A7100B" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4.500" width="18" height="12" rx="1.500"/><path d="M8 20.500h8M10 8.500l-2 2 2 2M14 8.500l2 2-2 2"/></g><rect x="90" y="210" width="104" height="9" rx="4.500" fill="#cbbdb8"/><rect x="90" y="228" width="72" height="8" rx="4" fill="#E3D8D4"/><rect x="26" y="270" width="208" height="68" rx="12" fill="#fff" stroke="#E3D8D4" stroke-width="1.5"/><rect x="38" y="284" width="40" height="40" rx="10" fill="#F3C6C2"/><g transform="translate(46 292)" fill="none" stroke="#A7100B" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"><path d="M3.500 20.500V9.500l5.500 3.500V9.500l5.500 3.500V4.500h6v16Z"/><path d="M8 17h1.500M12.500 17H14"/></g><rect x="90" y="290" width="84" height="9" rx="4.500" fill="#cbbdb8"/><rect x="90" y="308" width="58" height="8" rx="4" fill="#E3D8D4"/><rect x="26" y="350" width="208" height="68" rx="12" fill="#fff" stroke="#E3D8D4" stroke-width="1.5"/><rect x="38" y="364" width="40" height="40" rx="10" fill="#F3C6C2"/><g transform="translate(46 372)" fill="none" stroke="#A7100B" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"><path d="M2.500 4H5l2.500 11h10l2.500-8H6"/><circle cx="9" cy="19" r="1.500"/><circle cx="16.500" cy="19" r="1.500"/></g><rect x="90" y="370" width="98" height="9" rx="4.500" fill="#cbbdb8"/><rect x="90" y="388" width="66" height="8" rx="4" fill="#E3D8D4"/></svg>
-      <div class="cv-txt">
-        <p class="cv-s">Nền tảng tuyển dụng<br>trực tuyến thông minh</p>
-        <p class="cv-b">Hàng đầu<br>tại Việt Nam</p>
-        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2.5M3 13h18"/></svg><span>Hàng ngàn cơ hội việc làm</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Đa dạng ngành nghề</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12Z"/></svg><span>Ứng tuyển nhanh chóng</span></li></ul>
-      </div>
+      <img class="cv-photo" src="assets/img/hero-team.jpg" alt="Tập thể HR1Jobs, HR1Vietnam Holdings và HR1Tech">
+      <ul class="cv-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2.5M3 13h18"/></svg><span>Hàng ngàn cơ hội việc làm</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Đa dạng ngành nghề</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12Z"/></svg><span>Ứng tuyển nhanh chóng</span></li></ul>
     </div>
     <div class="sq sq1"></div><div class="sq sq2"></div>
   </div>
